@@ -169,12 +169,12 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
             </p>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 w-full md:w-auto">
             {project.status === 'COMPLETED' && zipExport ? (
               <a
                 href={zipExport.zipUrl}
                 download
-                className="flex items-center space-x-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/10 hover:opacity-90 active:scale-[0.98] transition-all duration-200 glow-purple"
+                className="w-full md:w-auto flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-violet-600/10 hover:opacity-90 active:scale-[0.98] transition-all duration-200 glow-purple"
               >
                 <Download className="h-4.5 w-4.5" />
                 <span>ดาวน์โหลดไฟล์ ZIP พร้อมส่งขาย LINE</span>
@@ -182,7 +182,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
             ) : (
               <button
                 disabled
-                className="flex items-center space-x-2 rounded-xl bg-white/5 border border-white/10 px-5 py-3 text-sm font-bold text-neutral-500 cursor-not-allowed"
+                className="w-full md:w-auto flex items-center justify-center space-x-2 rounded-xl bg-white/5 border border-white/10 px-5 py-3.5 text-xs sm:text-sm font-bold text-neutral-500 cursor-not-allowed"
               >
                 <Loader2 className="h-4.5 w-4.5 animate-spin" />
                 <span>ระบบกำลังจัดทำแพ็กเกจ ZIP...</span>
@@ -231,9 +231,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                   key={sticker.id}
                   className="glass group relative rounded-xl border border-white/5 overflow-hidden flex flex-col items-center justify-between hover:border-violet-500/10 hover:bg-white/[0.02] transition-all duration-200"
                 >
-                  {/* Action overlays on hover */}
                   {!isProcessing && sticker.status === 'GENERATED' && (
-                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1 z-10">
+                    <div className="absolute top-2 right-2 md:opacity-0 md:group-hover:opacity-100 opacity-100 transition-opacity duration-200 flex space-x-1 z-10">
                       <button
                         onClick={() => {
                           setEditingSticker(sticker);
